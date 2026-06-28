@@ -1,0 +1,111 @@
+{
+  "info": {
+    "name": "Journal API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Create Journal",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"My First Journal\",\n  \"content\": \"Today I learned Spring Boot.\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/journal",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "journal"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get All Journals",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/journal",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "journal"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Journal By ID",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:8080/journal/1",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "journal",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Update Journal",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Updated Title\",\n  \"content\": \"Updated Content\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/journal/1",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "journal",
+            "1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Delete Journal",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "http://localhost:8080/journal/1",
+          "host": [
+            "localhost"
+          ],
+          "port": "8080",
+          "path": [
+            "journal",
+            "1"
+          ]
+        }
+      }
+    }
+  ]
+}

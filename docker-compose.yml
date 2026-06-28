@@ -1,0 +1,22 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: journal-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  backend:
+    build: .
+    container_name: journal-backend
+    depends_on:
+      - mongo
+    environment:
+      MONGO_URI: mongodb://mongo:27017/journaldb
+    ports:
+      - "8080:8080"
+
+volumes:
+  mongo-data:
